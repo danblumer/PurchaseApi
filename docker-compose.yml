@@ -1,0 +1,13 @@
+version: '3.8'
+
+services:
+  purchaseapi:
+    build: .
+    container_name: purchaseapi
+    ports:
+      - "5000:5000"
+    volumes:
+      - ./data:/app/data  # Persist SQLite database locally
+    environment:
+      - ASPNETCORE_URLS=http://+:5000  # Run without HTTPS
+    restart: unless-stopped
